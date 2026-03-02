@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Offer: Free Mobile Recharge</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --primary: #0078d4; --success: #25D366; --dark: #333; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f2f5; margin: 0; padding: 0; }
+        .header { background: var(--primary); color: white; padding: 15px; text-align: center; font-weight: bold; font-size: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        .container { max-width: 500px; margin: 10px auto; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1); padding: 20px; }
+        
+        /* Ad Placement Styling */
+        .ad-slot { margin: 15px 0; text-align: center; overflow: hidden; display: flex; justify-content: center; min-height: 50px; }
+
+        .timer { color: red; font-weight: bold; margin-bottom: 10px; text-align: center; }
+        .input-group { margin-bottom: 15px; text-align: left; }
+        input, select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; font-size: 16px; }
+        
+        .btn { width: 100%; padding: 15px; border: none; border-radius: 5px; font-size: 18px; font-weight: bold; cursor: pointer; transition: 0.3s; margin-top: 10px; }
+        .btn-blue { background: var(--primary); color: white; }
+        .btn-green { background: var(--success); color: white; display: none; }
+        
+        .progress-box { display: none; margin: 20px 0; }
+        .bar-container { background: #eee; border-radius: 20px; height: 25px; width: 100%; overflow: hidden; border: 1px solid #ccc; }
+        .bar { width: 0%; height: 100%; background: linear-gradient(90deg, #25D366, #128C7E); transition: width 0.5s; text-align: center; color: white; line-height: 25px; font-weight: bold; }
+
+        #notification { position: fixed; bottom: 20px; left: 20px; background: white; padding: 10px 20px; border-radius: 50px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); display: none; animation: slideUp 0.5s; z-index: 1000; border-left: 5px solid var(--success); font-size: 13px; }
+        @keyframes slideUp { from { transform: translateY(100px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        .comments { margin-top: 30px; border-top: 1px solid #ddd; padding-top: 15px; text-align: left; }
+        .comment { display: flex; gap: 10px; margin-bottom: 15px; }
+        .comment img { width: 40px; height: 40px; border-radius: 50%; }
+        .comment-text { background: #f0f2f5; padding: 10px; border-radius: 15px; font-size: 14px; }
+        .comment-name { font-weight: bold; color: #385898; margin-bottom: 3px; }
+    </style>
+</head>
+<body>
+
+<div class="header">🎁 Special Offer: Free Mobile Recharge</div>
+
+<!-- Ad Slot 1: Top (Naya Code) -->
+<div class="ad-slot">
+    <script type="text/javascript">
+      atOptions = {
+        'key' : '25d21a0a94ee05ae57d2719e8652fa27',
+        'format' : 'iframe',
+        'height' : 50,
+        'width' : 320,
+        'params' : {}
+      };
+    </script>
+    <script type="text/javascript" src="https://www.highperformanceformat.com/25d21a0a94ee05ae57d2719e8652fa27/invoke.js"></script>
+</div>
+
+<div class="container">
+    <p class="timer" id="timer">Offer Ends In: 09:55</p>
+    
+    <div id="step1">
+        <h3 style="text-align:center;">Apni Details Bhariye</h3>
+        <div class="input-group">
+            <input type="number" id="num" placeholder="Mobile Number">
+        </div>
+        <div class="input-group">
+            <select id="plan">
+                <option value="">Select Plan</option>
+                <option value="239">₹239 (1.5GB/Day - 28 Days)</option>
+                <option value="719">₹719 (2GB/Day - 84 Days)</option>
+                <option value="2999">₹2999 (Yearly Plan)</option>
+            </select>
+        </div>
+        <button class="btn btn-blue" onclick="process()">Continue</button>
+    </div>
+
+    <!-- Ad Slot 2: Middle (Naya Code) -->
+    <div class="ad-slot">
+        <script type="text/javascript">
+          atOptions = {
+            'key' : '25d21a0a94ee05ae57d2719e8652fa27',
+            'format' : 'iframe',
+            'height' : 50,
+            'width' : 320,
+            'params' : {}
+          };
+        </script>
+        <script type="text/javascript" src="https://www.highperformanceformat.com/25d21a0a94ee05ae57d2719e8652fa27/invoke.js"></script>
+    </div>
+
+    <div id="step2" style="display:none;">
+        <h3>Last Step: Share to Activate</h3>
+        <p>Aapka ₹<span id="selPlan"></span> recharge taiyaar hai. Activation ke liye 5 WhatsApp Groups/Friends ko share karein.</p>
+        
+        <div class="progress-box" style="display:block;">
+            <div class="bar-container">
+                <div class="bar" id="myBar">0%</div>
+            </div>
+        </div>
+
+        <button class="btn btn-green" id="shareBtn" style="display:block;" onclick="doShare()">
+            <i class="fab fa-whatsapp"></i> WhatsApp par Share Karein
+        </button>
+        
+        <button class="btn btn-blue" id="finalBtn" style="display:none;" onclick="verify()">Recharge Activate Karein</button>
+    </div>
+
+    <div id="step3" style="display:none; text-align:center;">
+        <h3 id="verifyingText">Verifying...</h3>
+        <p>Aapki sharing check ki ja rahi hai, kripya 10 second rukien.</p>
+        <img src="https://i.gifer.com/ZZ5H.gif" width="50" alt="loading">
+    </div>
+
+    <!-- Ad Slot 3: Bottom (Naya Code) -->
+    <div class="ad-slot">
+        <script type="text/javascript">
+          atOptions = {
+            'key' : '25d21a0a94ee05ae57d2719e8652fa27',
+            'format' : 'iframe',
+            'height' : 50,
+            'width' : 320,
+            'params' : {}
+          };
+        </script>
+        <script type="text/javascript" src="https://www.highperformanceformat.com/25d21a0a94ee05ae57d2719e8652fa27/invoke.js"></script>
+    </div>
+
+    <div class="comments">
+        <b>Comments (1,248)</b>
+        <div class="comment">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="user">
+            <div class="comment-text">
+                <div class="comment-name">Ankit Kumar</div>
+                Bhai sach me ho gaya! Mujhe 84 days wala mil gaya.
+            </div>
+        </div>
+        <div class="comment">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="user">
+            <div class="comment-text">
+                <div class="comment-name">Priya Sharma</div>
+                Mera ho gaya! Sirf 5 share karne pade.
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="notification"></div>
+
+<script>
+    let count = 0;
+    const total = 5;
+
+    // Timer Logic
+    let minutes = 9, seconds = 55;
+    setInterval(() => {
+        if(seconds > 0) seconds--;
+        else { minutes--; seconds = 59; }
+        document.getElementById('timer').innerHTML = `Offer Ends In: 0${minutes}:${seconds < 10 ? '0'+seconds : seconds}`;
+    }, 1000);
+
+    // Notification Logic
+    const names = ["Rahul", "Sumit", "Neha", "Vikram", "Suresh", "Ayesha"];
+    setInterval(() => {
+        const name = names[Math.floor(Math.random() * names.length)];
+        const amt = [239, 719, 2999][Math.floor(Math.random() * 3)];
+        const notif = document.getElementById('notification');
+        notif.innerHTML = `<i class="fas fa-check-circle" style="color:green"></i> <b>${name}</b> ne abhi ₹${amt} ka recharge paya!`;
+        notif.style.display = 'block';
+        setTimeout(() => { notif.style.display = 'none'; }, 3000);
+    }, 8000);
+
+    function process() {
+        if(document.getElementById('num').value.length < 10) { alert("Sahi number dalein!"); return; }
+        if(document.getElementById('plan').value == "") { alert("Plan chuniye!"); return; }
+        document.getElementById('selPlan').innerText = document.getElementById('plan').value;
+        document.getElementById('step1').style.display = 'none';
+        document.getElementById('step2').style.display = 'block';
+    }
+
+    function doShare() {
+        window.open("whatsapp://send?text=" + encodeURIComponent("🔥 *OFFER:* Sabhi Jio, Airtel aur Vi users ko ₹719 ka free recharge mil raha hai. Maine abhi liya, aap bhi jaldi lein: " + window.location.href));
+        
+        count++;
+        let prg = (count / total) * 100;
+        if(prg > 100) prg = 100;
+        document.getElementById('myBar').style.width = prg + "%";
+        document.getElementById('myBar').innerText = Math.round(prg) + "%";
+        
+        if(count >= total) {
+            document.getElementById('shareBtn').style.display = 'none';
+            document.getElementById('finalBtn').style.display = 'block';
+        }
+    }
+
+    function verify() {
+        document.getElementById('step2').style.display = 'none';
+        document.getElementById('step3').style.display = 'block';
+        setTimeout(() => {
+            document.getElementById('verifyingText').innerText = "Congratulations!";
+            alert("Verification Safal! Aapka recharge 24-48 ghante me activate ho jayega.");
+        }, 5000);
+    }
+</script>
+
+</body>
+</html>
